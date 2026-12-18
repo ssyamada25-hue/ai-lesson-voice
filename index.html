@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIを使う前に知っておきたいこと</title>
+<meta name="claude:search" content="小学生から中学生向けの、AIの基本と使うときの注意を教える40分講座の、クリックで進むアニメーション資料。案内役のロボットがしゃべりながら、AIのしくみ、AIのまちがい、5つのやくそく、○×クイズ、画像生成の頼み方を順番に見せる。紙芝居や動画のように場面が切り替わるプレゼン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
+<style>
+:root{--sky:#1f3a93;--deep:#14235e;--sun:#ffd23f;--ok:#2fd18b;--ng:#ff5470;--card:#fff;--ink:#16204a;--soft:#e9efff}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;background:#0c1540;overflow:hidden}
+body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Meiryo",sans-serif;color:#fff;font-weight:800;user-select:none;cursor:pointer}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1280px;height:720px;flex:none;overflow:hidden;background:radial-gradient(circle at 70% 20%,#2c4fc0,var(--sky) 45%,var(--deep));border-radius:18px;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<style>
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.25;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.6;transform:translateY(-10px)}}
+.scene{position:absolute;inset:0;padding:56px 70px 150px 330px;display:none;flex-direction:column;gap:22px}
+.scene.on{display:flex;animation:sin .6s cubic-bezier(.2,.9,.3,1.2)}
+.scene.wide{padding-left:70px}
+@keyframes sin{from{opacity:0;transform:translateY(40px) scale(.97)}}
+.f{opacity:0;transform:translateY(30px);transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.3,1.3)}
+.f.zoom{transform:scale(.3)}.f.left{transform:translateX(-80px)}.f.right{transform:translateX(80px)}.f.drop{transform:translateY(-120px) rotate(-8deg)}
+.f.in{opacity:1;transform:none}
+h1{font-size:64px;line-height:1.15;font-weight:900}
+h2{font-size:46px;line-height:1.15;font-weight:900}
+.tag{align-self:flex-start;background:var(--sun);color:var(--ink);padding:6px 18px;border-radius:30px;font-size:22px}
+.big{font-size:34px;line-height:1.4}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:22px 26px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.row>*{flex:1 1 0}
+.ic{font-size:64px;line-height:1;display:block;margin-bottom:10px}
+.y{color:var(--sun)}.g{color:var(--ok)}.r{color:var(--ng)}
+mark{background:var(--sun);color:var(--ink);padding:0 10px;border-radius:10px}
+</style>
+
+<div class="stars" id="stars"></div>
+
+<!-- ===== 表紙 ===== -->
+<section class="scene" data-part="はじめに" data-say="こんにちは！ぼくはAIくん。今日はAIのひみつと、使うときのやくそくを教えるよ！">
+  <style>.title-box{margin-top:60px}.title-box h1{font-size:76px}.title-box p{font-size:30px;margin-top:20px;opacity:.9}</style>
+  <div class="title-box">
+    <span class="tag">AI入門講座</span>
+    <h1 style="margin-top:22px">AIを使う前に<br><span class="y">知っておきたいこと</span></h1>
+    <p>さいごは、AIで絵を作ってみよう！</p>
+  </div>
+</section>
+
+<!-- ===== 1 つかみ ===== -->
+<section class="scene" data-part="1. AIはどれ？" data-say="さっそくクイズ！この中で、AIが使われていないのは、どれかな？">
+  <style>.quiz4 .card{text-align:center;font-size:24px;line-height:1.4;position:relative;transition:.4s}.quiz4 .card .no{position:absolute;inset:-10px;border:8px solid var(--ng);border-radius:28px;opacity:0;transform:scale(1.3);transition:.4s}.quiz4.ans .card.x .no{opacity:1;transform:none}.quiz4.ans .card:not(.x){background:#d9fff0}.lbl{display:block;margin-top:10px;font-size:20px;opacity:0;transition:.4s}.quiz4.ans .lbl{opacity:1}</style>
+  <span class="tag">クイズ</span>
+  <h2>AIが使われて<span class="y">いない</span>のはどれ？</h2>
+  <div class="row quiz4" id="q4">
+    <div class="card f zoom"><span class="ic">🗣️</span>スマホに話しかけると答えてくれる<span class="lbl g">AI！</span></div>
+    <div class="card f zoom"><span class="ic">📺</span>好きそうな動画が「おすすめ」に出る<span class="lbl g">AI！</span></div>
+    <div class="card f zoom x"><span class="ic">🔢</span>電卓で計算する<span class="lbl r">AIじゃない</span><span class="no"></span></div>
+    <div class="card f zoom"><span class="ic">🌐</span>英語を日本語に翻訳する<span class="lbl g">AI！</span></div>
+  </div>
+  <p class="big f" data-act="q4" data-say="正解は電卓！電卓は、決められた計算をするだけ。AIは、自分で予想して答えを出すんだ。">答え：<span class="r">電卓</span>。決められた計算をするだけだから、AIじゃないよ。</p>
+</section>
+
+<!-- ===== 2 AIってなに ===== -->
+<section class="scene" data-part="2. AIってなに？" data-say="じゃあ、AIってどうやって答えを出しているんだろう？">
+  <style>.flow{display:flex;align-items:center;gap:26px;margin-top:10px}.pile{display:grid;grid-template-columns:repeat(4,64px);gap:10px}.pile b{height:64px;border-radius:12px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:34px}.arrow{font-size:70px;color:var(--sun)}.brain{width:190px;height:190px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;text-align:center;font-size:28px;line-height:1.3}.brain.in{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.07)}}.out{font-size:30px;line-height:1.4}</style>
+  <span class="tag">しくみ</span>
+  <h2>AIは<span class="y">たくさんの例</span>を見て<br>「いちばんありそうな答え」を<span class="y">予想</span>する</h2>
+  <div class="flow">
+    <div class="pile f left"><b>🐶</b><b>🐱</b><b>🐶</b><b>🐱</b><b>🐱</b><b>🐶</b><b>🐱</b><b>🐶</b><b>🐶</b><b>🐱</b><b>🐶</b><b>🐱</b></div>
+    <span class="arrow f">➜</span>
+    <div class="brain f zoom">いっぱい<br>見て<br>学ぶ</div>
+    <span class="arrow f">➜</span>
+    <div class="card out f right" data-say="何万、何億という例を見て学ぶから、はじめて見る写真でも『たぶんネコ！』って予想できるんだ。">はじめて見る写真も<br><span class="r">「たぶんネコ！」</span></div>
+  </div>
+</section>
+
+<section class="scene" data-part="2. AIってなに？" data-say="AIの予想を体験してみよう！つづきの言葉を当ててね。">
+  <style>.game{display:grid;gap:18px}.game .card{font-size:34px;display:flex;justify-content:space-between;align-items:center}.blank{display:inline-block;min-width:170px;border-bottom:5px dashed var(--sky);text-align:center;color:var(--sky)}.blank i{font-style:normal;opacity:0;transition:.4s}.blank.show i{opacity:1}</style>
+  <span class="tag">ゲーム</span>
+  <h2>つづきの言葉を<span class="y">予想</span>しよう</h2>
+  <div class="game">
+    <div class="card f left">むかしむかし、あるところに<br>おじいさんと <span class="blank" id="b1"><i>おばあさん</i></span></div>
+    <span class="f" data-act="b1" style="display:none"></span>
+    <div class="card f left">ごはんを食べる前に「いただき <span class="blank" id="b2"><i>ます</i></span>」</div>
+    <span class="f" data-act="b2" style="display:none"></span>
+    <div class="card f left">空は青くて、雲は <span class="blank" id="b3"><i>白い</i></span></div>
+    <span class="f" data-act="b3" style="display:none"></span>
+  </div>
+  <p class="big f" data-say="いまのが、AIがやっていること！チャットのAIも、つづきの言葉を予想して文章を作っているんだよ。">みんなが今やったこと ＝ <mark>AIがやっていること</mark></p>
+</section>
+
+<section class="scene" data-part="2. AIってなに？" data-say="絵をかくAIも同じ。たくさんの絵や写真を見て学んでいるんだ。">
+  <style>.paint{display:flex;align-items:center;gap:30px}.mini{display:grid;grid-template-columns:repeat(3,90px);gap:10px}.mini b{height:90px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:48px}.req{font-size:30px;line-height:1.4}.result{width:260px;height:220px;border-radius:22px;background:linear-gradient(160deg,#ffe9a8,#ffb3c1);display:grid;place-items:center;font-size:110px;box-shadow:0 10px 0 rgba(0,0,0,.18)}</style>
+  <span class="tag">画像生成AI</span>
+  <h2>絵をかくAIも<br><span class="y">たくさんの絵</span>を見て学んでいる</h2>
+  <div class="paint">
+    <div class="mini f left"><b>🌅</b><b>🐱</b><b>🏠</b><b>🌸</b><b>🚀</b><b>🐟</b></div>
+    <span class="arrow f">➜</span>
+    <div class="card req f zoom">「にっこり笑うネコを<br>かいて」</div>
+    <span class="arrow f">➜</span>
+    <div class="result f zoom" data-say="だから言葉でたのむと、それっぽい絵をかいてくれる。でも、見て学んだ絵の中には、だれかが一生けんめいかいた作品もある。これはあとで大事になるよ。">😺</div>
+  </div>
+</section>
+
+<!-- ===== 3 まちがえる ===== -->
+<section class="scene" data-part="3. AIはまちがえる" data-say="ここで大事なこと。AIは、まちがえることがあるんだ。">
+  <style>.chat{display:grid;gap:16px;max-width:760px}.msg{padding:18px 24px;border-radius:22px;font-size:30px;line-height:1.4;max-width:80%}.me{justify-self:end;background:#fff;color:var(--ink);border-bottom-right-radius:4px}.ai{background:#4b6be0;border-bottom-left-radius:4px}.stamp{justify-self:start;font-size:34px;background:var(--ng);padding:8px 24px;border-radius:14px;transform:rotate(-4deg)}</style>
+  <span class="tag">ちゅうい</span>
+  <h2>AIは<span class="r">自信まんまん</span>に<br>まちがえることがある</h2>
+  <div class="chat">
+    <div class="msg me f right">パンダのしっぽって、何色？</div>
+    <div class="msg ai f left">パンダのしっぽは<b>黒</b>です！</div>
+    <div class="stamp f drop" data-say="ほんとうは、パンダのしっぽは白！AIは『ありそうな答え』を予想しているだけだから、自信まんまんでまちがえることがあるんだ。">ほんとうは<b>白</b>！</div>
+  </div>
+</section>
+
+<section class="scene" data-part="3. AIはまちがえる" data-say="これはAIがかいた絵。おかしいところ、見つけられるかな？">
+  <style>.spot{display:flex;gap:40px;align-items:center}.spot svg{width:520px;height:340px;background:#fff7e6;border-radius:22px;box-shadow:0 10px 0 rgba(0,0,0,.18)}.ring{fill:none;stroke:var(--ng);stroke-width:8;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset .8s}.ring.on{stroke-dashoffset:0}.hints{display:grid;gap:16px;font-size:28px}</style>
+  <span class="tag">さがそう</span>
+  <h2>おかしいところを<span class="y">さがそう</span></h2>
+  <div class="spot">
+    <svg viewBox="0 0 520 340" aria-label="指が6本ある手と、文字がくずれた看板の絵">
+      <rect x="290" y="40" width="200" height="90" rx="10" fill="#7a4b2a"/>
+      <text x="390" y="100" text-anchor="middle" font-size="40" fill="#fff" font-family="M PLUS Rounded 1c">よぅこモ</text>
+      <rect x="380" y="130" width="16" height="170" fill="#7a4b2a"/>
+      <g fill="#f5c9a0" stroke="#b27a52" stroke-width="3">
+        <rect x="70" y="180" width="170" height="130" rx="50"/>
+        <rect x="70" y="80" width="26" height="120" rx="13"/>
+        <rect x="100" y="60" width="26" height="140" rx="13"/>
+        <rect x="130" y="50" width="26" height="150" rx="13"/>
+        <rect x="160" y="60" width="26" height="140" rx="13"/>
+        <rect x="190" y="80" width="26" height="120" rx="13"/>
+        <rect x="220" y="160" width="70" height="26" rx="13" transform="rotate(-30 220 170)"/>
+      </g>
+      <ellipse class="ring" id="r1" cx="160" cy="120" rx="120" ry="90"/>
+      <ellipse class="ring" id="r2" cx="390" cy="85" rx="125" ry="65"/>
+    </svg>
+    <div class="hints">
+      <div class="card f right" data-act="r1">✋ 指が <span class="r">6本</span> ある</div>
+      <div class="card f right" data-act="r2" data-say="そう！AIの絵は、指の数や文字がおかしくなることがよくある。本物っぽく見えても、よく見ることが大事だよ。">🪧 文字が <span class="r">ぐちゃぐちゃ</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-part="3. AIはまちがえる" data-say="だから、AIの答えは、そのまま信じないで確かめよう。">
+  <style>.chk .card{text-align:center;font-size:28px;line-height:1.4}</style>
+  <span class="tag">たしかめかた</span>
+  <h2>大事なことは<span class="y">たしかめよう</span></h2>
+  <div class="row chk">
+    <div class="card f up"><span class="ic">📚</span>本や図かんで<br>しらべる</div>
+    <div class="card f up"><span class="ic">🧑‍🏫</span>先生や<br>おうちの人に聞く</div>
+    <div class="card f up"><span class="ic">🔍</span>ほかのページでも<br>同じか見る</div>
+  </div>
+  <p class="big f" data-say="宿題も同じ。AIの答えをそのまま写すんじゃなくて、自分で考えるのに使おうね。">宿題の答えを<span class="r">そのまま写す</span>のはやめよう</p>
+</section>
+
+<!-- ===== 4 やくそく ===== -->
+<section class="scene" data-part="4. 5つのやくそく" data-say="ここからが今日いちばん大事なところ。AIを使うときの、5つのやくそくだよ！">
+  <style>.bigno{font-size:150px;line-height:1;color:var(--sun)}</style>
+  <div style="margin-top:50px">
+    <span class="tag">いちばん大事</span>
+    <h1 style="margin-top:20px">AIを使うときの<br><span class="bigno f zoom" style="display:inline-block">5</span>つのやくそく</h1>
+  </div>
+</section>
+
+<style>
+.promise{display:flex;gap:28px;align-items:center}
+.pnum{flex:none;width:130px;height:130px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:80px;font-weight:900}
+.promise h2{font-size:44px}
+.why{font-size:30px;color:var(--sun)}
+.ans{font-size:30px;line-height:1.5}
+.ans small{display:block;font-size:22px;opacity:.75;margin-top:6px}
+</style>
+
+<section class="scene" data-part="4. 5つのやくそく" data-say="やくそく1。自分やだれかの、ひみつの情報は入れない。">
+  <div class="promise f zoom"><span class="pnum">1</span><h2>名前・住所・学校名・<br>顔写真は<span class="r">入れない</span></h2></div>
+  <p class="why f">？ なんでダメなんだろう</p>
+  <div class="card ans f" data-say="AIに入れたことは、会社のコンピューターに送られる。一度送ったら、取り消せないんだ。">AIに入れたことは、<mark>会社のコンピューターに送られる</mark>。<br>一度送ったら、取り消せない。<small>電話番号、パスワード、友だちの名前も同じだよ</small></div>
+</section>
+
+<section class="scene" data-part="4. 5つのやくそく" data-say="やくそく2。友だちや、ほんとうにいる人の画像は作らない。">
+  <div class="promise f zoom"><span class="pnum">2</span><h2>友だちや、ほんとうにいる人の<br>画像は<span class="r">作らない</span></h2></div>
+  <p class="why f">？ なんでダメなんだろう</p>
+  <div class="card ans f" data-say="AIの画像は、本物とそっくり。じょうだんのつもりでも、ニセモノの写真で人を傷つけてしまうことがある。">AIの画像は<mark>本物とそっくり</mark>。<br>じょうだんのつもりでも、ニセモノの写真で<br>人を<span class="r">傷つけてしまう</span>ことがある。<small>先生や有名人の画像も作らないよ</small></div>
+</section>
+
+<section class="scene" data-part="4. 5つのやくそく" data-say="やくそく3。アニメのキャラや、だれかの作品をまねして作らない。">
+  <div class="promise f zoom"><span class="pnum">3</span><h2>アニメのキャラや、だれかの<br>作品を<span class="r">まねしない</span></h2></div>
+  <p class="why f">？ なんでダメなんだろう</p>
+  <div class="card ans f" data-say="キャラや絵は、作った人の大切な作品。作った人には『著作権』という権利があるんだ。自分だけのオリジナルを作ろう！">キャラや絵は、作った人の<mark>大切な作品</mark>。<br>作った人には「<span class="r">著作権</span>」という権利がある。<small>自分だけのオリジナルを作ろう！</small></div>
+</section>
+
+<section class="scene" data-part="4. 5つのやくそく" data-say="やくそく4。作った画像を、勝手にネットに出さない。">
+  <div class="promise f zoom"><span class="pnum">4</span><h2>作った画像を<span class="r">勝手に</span><br>SNSやネットに出さない</h2></div>
+  <p class="why f">？ なんでダメなんだろう</p>
+  <div class="card ans f" data-say="AIの絵が本物の写真だと思われると、ウソが広まってしまう。出すときは、おうちの人に聞いて『AIで作りました』と書こうね。">本物の写真とまちがえられて、<span class="r">ウソが広まる</span>ことがある。<br>出すときは、おうちの人に聞いて<br><mark>「AIで作りました」</mark>と書こう。</div>
+</section>
+
+<section class="scene" data-part="4. 5つのやくそく" data-say="やくそく5。AIを使うときは、おうちの人に話そう。">
+  <div class="promise f zoom"><span class="pnum">5</span><h2>使うときは<br><span class="g">おうちの人に話す</span></h2></div>
+  <p class="why f">？ なんでだろう</p>
+  <div class="card ans f" data-say="今日使うChatGPTは、13才からのルール。18才より下の人は、おうちの人のOKがいるんだ。だから今日は、先生といっしょに使うよ。">今日使う <b>ChatGPT</b> のルール<br>・使えるのは <mark>13才から</mark><br>・18才より下は <mark>おうちの人のOK</mark> がいる<small>だから今日は、先生といっしょに使うよ</small></div>
+</section>
+
+<section class="scene" data-part="4. 5つのやくそく" data-say="5つのやくそく、おぼえたかな？いっしょに読んでみよう！">
+  <style>.list5{display:grid;gap:12px}.list5 div{display:flex;align-items:center;gap:18px;background:#fff;color:var(--ink);border-radius:18px;padding:12px 20px;font-size:28px}.list5 b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:30px}</style>
+  <h2>5つのやくそく <span class="y">まとめ</span></h2>
+  <div class="list5">
+    <div class="f left"><b>1</b>名前・住所・学校名・顔写真は入れない</div>
+    <div class="f left"><b>2</b>友だちや、ほんとうにいる人の画像は作らない</div>
+    <div class="f left"><b>3</b>アニメのキャラや、だれかの作品をまねしない</div>
+    <div class="f left"><b>4</b>作った画像を勝手にネットに出さない</div>
+    <div class="f left"><b>5</b>使うときは、おうちの人に話す</div>
+  </div>
+</section>
+
+<!-- ===== 5 ○×クイズ ===== -->
+<section class="scene" data-part="5. ○×クイズ" data-say="やくそくを守れるか、○×クイズでたしかめよう！">
+  <div style="margin-top:60px"><span class="tag">クイズ</span><h1 style="margin-top:20px">○×クイズで<br><span class="y">たしかめよう！</span></h1></div>
+</section>
+
+<style>
+.qx .qno{font-size:30px;color:var(--sun)}
+.qx .q{font-size:40px;line-height:1.4}
+.mk{display:flex;gap:30px;align-items:center}
+.mk .sym{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;font-size:120px;line-height:1;flex:none}
+.sym.o{background:var(--ok)}.sym.x{background:var(--ng)}
+.mk p{font-size:30px;line-height:1.45}
+</style>
+<script>
+window.QX=[
+ ["AIに「ぼくの名前は○○、△△小学校だよ」と教える。","x","名前や学校名は入れない！（やくそく1）"],
+ ["友だちの写真をAIで変身させて、クラスのグループに送る。","x","ほんとうにいる人の画像は作らない。友だちが傷つくかも。（やくそく2）"],
+ ["「宇宙をおよぐクジラ」の絵を作る。","o","自分で考えたオリジナル！どんどん作ろう。"],
+ ["有名なアニメのキャラそっくりの絵を作って、ネットにのせる。","x","作った人の作品をまねしない。勝手にのせない。（やくそく3・4）"],
+ ["AIで作った絵をおうちの人に見せて「AIで作ったよ」と話す。","o","ばっちり！（やくそく4・5）"]
+];
+</script>
+<template id="qxt">
+<section class="scene qx" data-part="5. ○×クイズ">
+  <span class="qno">第{n}問</span>
+  <p class="q f">{q}</p>
+  <p class="why f">○かな？×かな？</p>
+  <div class="mk f zoom"><span class="sym {a}">{s}</span><p>{e}</p></div>
+</section>
+</template>
+<div id="qxslot"></div>
+
+<!-- ===== 6 絵をたのむコツ ===== -->
+<section class="scene" data-part="6. 絵をたのむコツ" data-say="さいごに、AIに上手に絵をたのむコツを教えるね。">
+  <style>.blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.blocks div{border-radius:22px;padding:34px 14px;text-align:center;color:var(--ink);font-size:34px;line-height:1.3}.blocks small{display:block;font-size:24px;margin-top:14px;opacity:.8}</style>
+  <span class="tag">コツ</span>
+  <h2>4つを入れてたのもう</h2>
+  <div class="blocks">
+    <div class="f drop" style="background:#ffd23f">だれが<small>白いネコが</small></div>
+    <div class="f drop" style="background:#7fe0ff">どこで<small>夜の屋根の上で</small></div>
+    <div class="f drop" style="background:#9df2c4">なにをしている<small>月を見ている</small></div>
+    <div class="f drop" style="background:#ffb3c8">どんなふんいき<small>やさしい絵本みたいに</small></div>
+  </div>
+</section>
+
+<section class="scene" data-part="6. 絵をたのむコツ" data-say="くらべてみよう。左と右、どっちがイメージどおりの絵になりそうかな？">
+  <style>.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px}.vs .card{font-size:30px;line-height:1.45}.vs h3{font-size:26px;margin-bottom:10px}</style>
+  <span class="tag">くらべてみよう</span>
+  <h2>どっちが<span class="y">伝わる</span>かな？</h2>
+  <div class="vs">
+    <div class="card f left"><h3 class="r">△ ざっくり</h3>「ネコ」</div>
+    <div class="card f right" data-say="右のほうが、AIがイメージしやすいよね。くわしく言うほど、思いどおりの絵に近づくんだ。"><h3 class="g">◎ くわしく</h3>「<b>白いネコ</b>が、<b>夜の屋根の上</b>で、<b>月を見ている</b>。<b>やさしい絵本</b>みたいな絵」</div>
+  </div>
+</section>
+
+<section class="scene" data-part="6. 絵をたのむコツ" data-say="じゃあ、みんなが作りたい絵を、1文で考えてみよう！">
+  <style>.fill{font-size:40px;line-height:2.1}.fill u{display:inline-block;min-width:200px;border-bottom:5px dashed var(--sun);text-decoration:none}</style>
+  <span class="tag">やってみよう</span>
+  <h2>作りたい絵を<span class="y">1文</span>で考えよう</h2>
+  <div class="card fill f up">
+    <u></u> が、<u></u> で、<br><u></u> している。<u></u> みたいな絵
+  </div>
+</section>
+
+<section class="scene" data-part="おわり" data-say="やくそくを守れば、AIはすてきな道具になるよ。さあ、作ってみよう！">
+  <div style="margin-top:70px">
+    <h1>やくそくを守って<br><span class="y">AIで絵を作ろう！</span></h1>
+    <p class="big f" style="margin-top:24px">このあとは、先生といっしょに ChatGPT を使うよ</p>
+  </div>
+</section>
+
+<!-- ===== AIくん ===== -->
+<style>
+#bot{position:absolute;left:26px;bottom:20px;width:250px;z-index:5;transition:left .6s,bottom .6s,width .6s}
+#bot svg{width:100%;display:block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+#eyes{animation:blink 4s infinite;transform-origin:100px 80px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#mouth{transform-origin:100px 108px;transition:transform .1s}
+#bot.talk #mouth{animation:talk .22s infinite alternate}
+@keyframes talk{to{transform:scaleY(2.6)}}
+#arm{transform-origin:162px 150px;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-22deg)}}
+#lamp{animation:lamp 1s steps(1) infinite}@keyframes lamp{50%{fill:#ff5470}}
+#bubble{position:absolute;left:250px;bottom:40px;right:70px;z-index:6;background:#fff;color:var(--ink);border-radius:26px;padding:18px 26px;font-size:27px;line-height:1.45;box-shadow:0 8px 0 rgba(0,0,0,.2);min-height:60px;transition:opacity .3s}
+#bubble::before{content:"";position:absolute;left:-22px;bottom:30px;border:14px solid transparent;border-right:24px solid #fff}
+#bubble:empty{opacity:0}
+.wide ~ #bubble{}
+</style>
+<div id="bot">
+  <svg viewBox="0 0 200 250" aria-label="案内役のロボット AIくん">
+    <line x1="100" y1="30" x2="100" y2="8" stroke="#cfd8ff" stroke-width="6"/>
+    <circle id="lamp" cx="100" cy="8" r="9" fill="#ffd23f"/>
+    <rect x="30" y="28" width="140" height="110" rx="40" fill="#f4f7ff" stroke="#9fb1ff" stroke-width="5"/>
+    <rect x="48" y="50" width="104" height="66" rx="26" fill="#1b2a6b"/>
+    <g id="eyes" fill="#7ff0ff"><ellipse cx="78" cy="78" rx="11" ry="14"/><ellipse cx="122" cy="78" rx="11" ry="14"/></g>
+    <rect id="mouth" x="88" y="104" width="24" height="6" rx="3" fill="#7ff0ff"/>
+    <circle cx="44" cy="100" r="7" fill="#ffb3c8"/><circle cx="156" cy="100" r="7" fill="#ffb3c8"/>
+    <rect x="52" y="146" width="96" height="78" rx="28" fill="#f4f7ff" stroke="#9fb1ff" stroke-width="5"/>
+    <circle cx="100" cy="182" r="16" fill="#ffd23f"/><text x="100" y="189" text-anchor="middle" font-size="18" font-weight="900" fill="#1b2a6b">AI</text>
+    <rect x="22" y="156" width="34" height="18" rx="9" fill="#cfd8ff" transform="rotate(30 40 165)"/>
+    <g id="arm"><rect x="150" y="128" width="18" height="40" rx="9" fill="#cfd8ff"/><circle cx="159" cy="124" r="12" fill="#f4f7ff" stroke="#9fb1ff" stroke-width="4"/></g>
+    <rect x="66" y="222" width="24" height="20" rx="8" fill="#9fb1ff"/><rect x="110" y="222" width="24" height="20" rx="8" fill="#9fb1ff"/>
+  </svg>
+</div>
+<div id="bubble"></div>
+
+<!-- ===== 下のバー ===== -->
+<style>
+#bar{position:absolute;left:0;right:0;top:0;height:8px;background:rgba(255,255,255,.12);z-index:7}
+#bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+#part{position:absolute;right:24px;top:18px;z-index:7;font-size:18px;opacity:.8}
+#nav{position:absolute;right:170px;bottom:8px;z-index:8;display:flex;gap:8px;opacity:.25;transition:.3s}
+#nav:hover{opacity:1}
+#nav button{font:inherit;font-size:16px;border:0;border-radius:12px;padding:8px 14px;background:#fff;color:var(--ink);cursor:pointer}
+#hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:15px;opacity:.5;z-index:7}
+#voice{position:absolute;right:18px;bottom:8px;z-index:8;font:inherit;font-size:16px;border:0;border-radius:12px;padding:8px 14px;background:var(--sun);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#voice.off{background:#c9cfe6;color:#4a5378}
+#credit{position:absolute;left:24px;top:18px;z-index:7;font-size:13px;opacity:.55}
+</style>
+<div id="bar"><i id="barI"></i></div>
+<div id="part"></div>
+<div id="nav"><button id="bPrev">◀ もどる</button><button id="bFull">全画面</button></div>
+<div id="hint">クリック・スペース・→ で進む ／ ← でもどる ／ M で音声ON/OFF</div>
+<button id="voice" aria-pressed="true">🔊 音声ON</button>
+<div id="credit">VOICEVOX:ずんだもん</div>
+
+</div></div>
+
+<script>
+{
+const stage=document.getElementById('stage');
+// 星
+const st=document.getElementById('stars');
+st.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%100}%;animation-delay:${(i%7)*.5}s;transform:scale(${.5+(i%4)*.4})"></i>`).join('');
+// ○×クイズを生成
+const t=document.getElementById('qxt').innerHTML;
+document.getElementById('qxslot').outerHTML=QX.map((q,i)=>t.replace('{n}',i+1).replace('{q}',q[0]).replace('{a}',q[1]).replace('{s}',q[1]==='o'?'○':'×').replace('{e}',q[2])).join('');
+const qs=[...document.querySelectorAll('.qx')];
+qs.forEach((s,i)=>{s.dataset.say='第'+(i+1)+'問！よく読んで、○か×か考えてね。';s.querySelector('.mk').dataset.say=(QX[i][1]==='o'?'正解は○！':'正解は×！')+QX[i][2];});
+
+const scenes=[...document.querySelectorAll('.scene')];
+let si=0,step=0;
+const bot=document.getElementById('bot'),bub=document.getElementById('bubble');
+let typer,talkT;
+// ===== 音声 =====
+// voice/s場面番号_ステップ番号.mp3 （場面は表紙=00、ステップ0=場面が出たとき、N=N回目のクリック）
+const au=new Audio();au.preload='auto';
+let voiceOn=true,blocked=null;
+try{voiceOn=localStorage.getItem('aikunVoice')!=='off'}catch(e){}
+const vBtn=document.getElementById('voice');
+function voiceUI(){vBtn.textContent=voiceOn?'🔊 音声ON':'🔇 音声OFF';vBtn.classList.toggle('off',!voiceOn);vBtn.setAttribute('aria-pressed',voiceOn)}
+au.addEventListener('playing',()=>bot.classList.add('talk'));
+['pause','ended','error'].forEach(ev=>au.addEventListener(ev,()=>bot.classList.remove('talk')));
+function stopVoice(){au.pause();bot.classList.remove('talk');blocked=null}
+function playVoice(key){
+  stopVoice();
+  au.src='voice/'+key+'.mp3';
+  au.play().catch(err=>{if(err.name==='NotAllowedError')blocked=key;});
+}
+function toggleVoice(){voiceOn=!voiceOn;try{localStorage.setItem('aikunVoice',voiceOn?'on':'off')}catch(e){}
+  voiceUI();if(!voiceOn)stopVoice()}
+voiceUI();
+function say(txt,key){
+  if(!txt)return;
+  clearInterval(typer);clearTimeout(talkT);
+  bub.textContent='';
+  if(voiceOn&&key)playVoice(key);else{stopVoice();bot.classList.add('talk')}
+  let k=0;
+  typer=setInterval(()=>{bub.textContent=txt.slice(0,++k);if(k>=txt.length){clearInterval(typer);if(!(voiceOn&&key))talkT=setTimeout(()=>bot.classList.remove('talk'),300);}},55);
+}
+const vkey=(i,s)=>'s'+String(i).padStart(2,'0')+'_'+s;
+function frags(s){return [...s.querySelectorAll('.f')]}
+function act(el,on){const id=el.dataset.act;if(!id)return;const tg=document.getElementById(id);if(!tg)return;
+  if(tg.classList.contains('quiz4'))tg.classList.toggle('ans',on);
+  else if(tg.classList.contains('blank'))tg.classList.toggle('show',on);
+  else tg.classList.toggle('on',on);}
+function render(fromBack){
+  scenes.forEach((s,i)=>s.classList.toggle('on',i===si));
+  const s=scenes[si],fs=frags(s);
+  fs.forEach((f,i)=>{const on=i<step;f.classList.toggle('in',on);act(f,on)});
+  // 最後に出たセリフを探す
+  let txt=s.dataset.say,key=vkey(si,0);
+  for(let i=step-1;i>=0;i--){if(fs[i].dataset.say){txt=fs[i].dataset.say;key=vkey(si,i+1);break}}
+  say(txt,key);
+  document.getElementById('part').textContent=s.dataset.part||'';
+  document.getElementById('barI').style.width=(si/(scenes.length-1)*100)+'%';
+  window.claude?.hot?.snapshot?.(()=>({si,step}));
+}
+function next(){
+  // ブラウザが最初の自動再生を止めたときは、最初のクリックでそのセリフを流す（進まない）
+  if(blocked&&voiceOn){const k=blocked;blocked=null;playVoice(k);return}
+  const fs=frags(scenes[si]);
+  if(step<fs.length){const f=fs[step];step++;f.classList.add('in');act(f,true);
+    // 次の要素が非表示のトリガーなら続けて出さない（1クリック1つ）
+    if(f.dataset.say)say(f.dataset.say,vkey(si,step));return}
+  if(si<scenes.length-1){si++;step=0;render()}}
+function prev(){if(step>0){step--;render(true);return}
+  if(si>0){si--;step=frags(scenes[si]).length;render(true)}}
+// ゲームの空欄：カードの次に答えのトリガーがあるので、カード→答えの順に1クリックずつ
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='f')full();
+  else if(e.key==='m'||e.key==='M')toggleVoice();
+});
+vBtn.addEventListener('click',e=>{e.stopPropagation();vBtn.blur();toggleVoice()});
+document.getElementById('bPrev').addEventListener('click',e=>{e.stopPropagation();prev()});
+document.getElementById('bFull').addEventListener('click',e=>{e.stopPropagation();full()});
+document.getElementById('wrap').addEventListener('click',()=>next());
+function full(){const d=document.documentElement;try{if(!document.fullscreenElement)d.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()}catch(e){}}
+// 画面に合わせて拡大縮小
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${k})`;stage.style.borderRadius=k>=.98?'0':'18px'}
+addEventListener('resize',fit);fit();
+const start=d=>{si=Math.min(d?.si|0,scenes.length-1);step=d?.step|0;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
